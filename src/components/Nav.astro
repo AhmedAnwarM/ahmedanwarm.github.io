@@ -1,32 +1,47 @@
 <nav class="site-nav" aria-label="Main navigation">
   <div class="shell nav-layout">
-    <a class="nav-link" href="#about" data-section="about">About</a>
-    <a class="nav-link" href="#experience" data-section="experience">Experience</a>
+    <a class="nav-link" href="#about">About</a>
+    <a class="nav-link" href="#experience">Experience</a>
     <a class="nav-home" href="#top" aria-label="Back to top">
       <img src="/img/logo.svg" alt="" width="48" height="48" />
     </a>
-    <a class="nav-link" href="#projects" data-section="projects">Projects</a>
-    <a class="nav-link" href="#contact" data-section="contact">Contact</a>
+    <a class="nav-link" href="#projects">Projects</a>
+    <a class="nav-link" href="#contact">Contact</a>
   </div>
 </nav>
 
 <script>
-  if ('IntersectionObserver' in window) {
-    const links = [...document.querySelectorAll<HTMLAnchorElement>('.nav-link[data-section]')];
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        for (const link of links) {
-          if (link.dataset.section === entry.target.id) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        }
-      }
-    }, { rootMargin: '-25% 0px -55% 0px' });
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.site-nav a[href^="#"]:not(.nav-home)'));
+  const sections = links.flatMap((link) => {
+    const section = document.getElementById(link.hash.slice(1));
+    return section ? [{ link, section }] : [];
+  });
 
-    for (const id of ['top', ...links.map((link) => link.dataset.section)]) {
-      if (!id) continue;
-      const section = document.getElementById(id);
-      if (section) observer.observe(section);
+  let current: HTMLAnchorElement | undefined;
+
+  function updateCurrentSection() {
+    const { clientHeight, scrollHeight } = document.documentElement;
+    const atBottom = scrollHeight - window.scrollY - clientHeight <= 2;
+    let next: HTMLAnchorElement | undefined;
+
+    if (atBottom) {
+      // The last section can be shorter than the space above the viewport's reading line.
+      next = sections.at(-1)?.link;
+    } else {
+      const readingLine = clientHeight / 3;
+      for (const { link, section } of sections) {
+        if (section.getBoundingClientRect().top > readingLine) break;
+        next = link;
+      }
     }
+
+    if (next === current) return;
+    current?.removeAttribute('aria-current');
+    next?.setAttribute('aria-current', 'location');
+    current = next;
   }
+
+  window.addEventListener('scroll', updateCurrentSection, { passive: true });
+  window.addEventListener('resize', updateCurrentSection);
+  updateCurrentSection();
 </script>
