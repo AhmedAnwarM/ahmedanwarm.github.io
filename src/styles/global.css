@@ -88,7 +88,7 @@ a:hover { text-decoration-thickness: .12em; }
   color: var(--blue);
 }
 .nav-link:focus-visible, .nav-home:focus-visible { outline-offset: -.24rem; }
-.nav-home img { inline-size: 3rem; block-size: 3rem; }
+.nav-home svg { inline-size: 3rem; block-size: 3rem; }
 
 .section { position: relative; padding-block: clamp(3.1rem, 8vw, 6rem); }
 .section-anchor { position: absolute; inset-block-start: 0; }
@@ -97,8 +97,7 @@ a:hover { text-decoration-thickness: .12em; }
 .section-intro h2 {
   font-size: clamp(1.6rem, 3.7vw, 2.7rem);
   line-height: 1.15;
-  letter-spacing: .09em;
-  text-transform: uppercase;
+  letter-spacing: .02em;
 }
 .section-intro p { margin-block-start: .95rem; color: var(--muted); font-size: clamp(1.03rem, 1.7vw, 1.15rem); }
 h3 { line-height: 1.23; overflow-wrap: anywhere; }
@@ -155,18 +154,23 @@ figcaption { margin-block-start: .5rem; font-size: .875rem; }
 .hero-link:focus-visible { outline-color: currentColor; }
 .site-footer { text-align: center; border-block-start: 1px solid var(--rule); padding-block: 1rem; font-size: .875rem; color: var(--muted); }
 
+.logo-motion-control { display: inline-flex; gap: .4rem; align-items: center; margin-block-start: .3rem; }
+body:has(#pause-logo-animation:checked) #portfolio-logo .portfolio-logo-motion { animation-play-state: paused; }
+
 @media (max-width: 47rem) {
   :root { --nav-height: 3.9rem; }
   .nav-layout {
     inline-size: 100%;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) 2.85rem repeat(2, minmax(0, 1.1fr));
   }
-  .nav-home img { inline-size: 2.55rem; block-size: 2.55rem; }
+  .nav-home svg { inline-size: 2.55rem; block-size: 2.55rem; }
   .career-role, .skills dl, .sahra-project, .project-list { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  #portfolio-logo .portfolio-logo-motion { animation: none; }
+  .logo-motion-control { display: none; }
 }
 
 @media (forced-colors: active) {

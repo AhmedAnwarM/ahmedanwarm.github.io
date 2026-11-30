@@ -1,9 +1,13 @@
+---
+import portfolioLogo from '../assets/portfolio-logo.svg?raw';
+---
+
 <nav class="site-nav" aria-label="Main navigation">
   <div class="shell nav-layout">
     <a class="nav-link" href="#about">About</a>
     <a class="nav-link" href="#experience">Experience</a>
     <a class="nav-home" href="#top" aria-label="Back to top">
-      <img src="/img/logo.svg" alt="" width="48" height="48" />
+      <Fragment set:html={portfolioLogo} />
     </a>
     <a class="nav-link" href="#projects">Projects</a>
     <a class="nav-link" href="#contact">Contact</a>
