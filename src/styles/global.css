@@ -9,7 +9,6 @@
   --blue-tint: #e8f3fb;
   --rule: #cad8e1;
   --nav-height: 4.5rem;
-  --radius: .85rem;
   font-family: "Century Gothic", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 100%;
   line-height: 1.65;
@@ -18,7 +17,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-block-start: var(--nav-height); }
 body { margin: 0; background: var(--paper); color: var(--text); }
-h1, h2, h3, p, figure, dl, dd { margin: 0; }
+h1, h2, h3, h4, p, dl, dd { margin: 0; }
 img { display: block; max-inline-size: 100%; block-size: auto; }
 a { color: var(--blue); text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: .12em; }
@@ -100,11 +99,11 @@ a:hover { text-decoration-thickness: .12em; }
   letter-spacing: .02em;
 }
 .section-intro p { margin-block-start: .95rem; color: var(--muted); font-size: clamp(1.03rem, 1.7vw, 1.15rem); }
-h3 { line-height: 1.23; overflow-wrap: anywhere; }
+h3, h4 { line-height: 1.23; overflow-wrap: anywhere; }
 
 .career { max-inline-size: 49rem; padding: 0; margin: 2.1rem auto 0; list-style: none; }
 .career-role { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: .15rem 1.4rem; padding-block: 1rem; border-block-start: 1px solid var(--rule); }
-.career-role p, .skills dd, .project-list p, .sahra-project p:not(.project-type), figcaption { color: var(--muted); }
+.career-role p, .skills dd, .project-group article p { color: var(--muted); }
 .career-role h3 { font-size: 1.125rem; }
 .career-role h3 + p { margin-block-start: .25rem; }
 .date-range { font-size: .9375rem; font-variant-numeric: tabular-nums; }
@@ -114,24 +113,11 @@ h3 { line-height: 1.23; overflow-wrap: anywhere; }
 .skills dl > div, .project-list article { border-block-start: .15rem solid var(--rule); padding-block-start: .7rem; }
 .skills dt { font-weight: 700; }
 
-.sahra-project {
-  display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: clamp(1.25rem, 4vw, 2.6rem);
-  margin-block: 2rem;
-  padding: clamp(1.1rem, 3vw, 2rem);
-  background: var(--tint);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-}
-.project-type { color: var(--blue); font-weight: 650; font-size: .9375rem; }
-.sahra-project h3 { margin-block: .25rem .6rem; font-size: clamp(1.85rem, 4vw, 3rem); }
-.sahra-project p + p { margin-block-start: .65rem; }
-.sahra-project .button { margin-block-start: 1rem; }
-.sahra-project img { inline-size: 100%; border: 1px solid var(--rule); border-radius: .6rem; }
-figcaption { margin-block-start: .5rem; font-size: .875rem; }
-.project-list h3 { margin-block-end: .35rem; font-size: 1.125rem; }
+.project-group { margin-block-start: 2rem; }
+.project-group > h3 { margin-block-end: .75rem; }
+.project-group article h4 { margin-block-end: .35rem; font-size: 1.125rem; }
+.personal-project { max-inline-size: 40rem; }
+.personal-project p + p { margin-block-start: .35rem; }
 
 .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 1.2rem 0 0; padding: 0; list-style-type: none; }
 .button {
@@ -164,7 +150,7 @@ body:has(#pause-logo-animation:checked) #portfolio-logo .portfolio-logo-motion {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) 2.85rem repeat(2, minmax(0, 1.1fr));
   }
   .nav-home svg { inline-size: 2.55rem; block-size: 2.55rem; }
-  .career-role, .skills dl, .sahra-project, .project-list { grid-template-columns: 1fr; }
+  .career-role, .skills dl, .project-list { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
