@@ -15,7 +15,8 @@ import portfolioLogo from '../assets/portfolio-logo.svg?raw';
 </nav>
 
 <script>
-  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.site-nav a[href^="#"]:not(.nav-home)'));
+  const navigation = document.querySelector<HTMLElement>('.site-nav');
+  const links = Array.from(navigation?.querySelectorAll<HTMLAnchorElement>('.nav-link') ?? []);
   const sections = links.flatMap((link) => {
     const section = document.getElementById(link.hash.slice(1));
     return section ? [{ link, section }] : [];
@@ -32,7 +33,8 @@ import portfolioLogo from '../assets/portfolio-logo.svg?raw';
       // The last section can be shorter than the space above the viewport's reading line.
       next = sections.at(-1)?.link;
     } else {
-      const readingLine = clientHeight / 3;
+      const navHeight = navigation?.offsetHeight ?? 0;
+      const readingLine = navHeight + Math.max(0, clientHeight - navHeight) / 3;
       for (const { link, section } of sections) {
         if (section.getBoundingClientRect().top > readingLine) break;
         next = link;

@@ -1,5 +1,6 @@
+<!-- The visible portrait is centered at x=254 in the original artwork. -->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="portfolio-logo" aria-hidden="true" focusable="false" fill="none"
-     height="48" width="48" viewBox="0 0 550 550">
+     height="48" width="48" viewBox="-21 0 550 550">
     <g clip-path="url(#clip0)">
         <image y="0" x="0" href="/img/logo-portrait.png"/>
         <g transform="translate(50 -886) scale(1.34105)">
