@@ -21,4 +21,4 @@ Set `ahmedanwarm.com` as the Pages custom domain. In IONOS replace the old websi
 
 ## Content
 
-Employment history is limited to the verified role from the prior portfolio and the existing LinkedIn profile. The old résumé link returned 404 and was retired. Add roles, dates, metrics or a new résumé URL when confirmed. Sahra uses the English Apple TV demo screenshot from the [Sahra website](https://sahra.ahmedanwarm.com/). [Demo artwork credits](https://sahra.ahmedanwarm.com/support/#media-credits).
+The layout follows commit `84cc6af`: a full-height portrait hero, centered typography, and a white navigation bar that becomes sticky on scroll. It runs on Astro and uses CSS for the sticky layout. The public career and project summary comes from Ahmed’s supplied CV and LinkedIn. Client projects are described by sector. The CV is kept out of the public repository. Sahra uses the English Apple TV demo screenshot from the [Sahra website](https://sahra.ahmedanwarm.com/). [Demo artwork credits](https://sahra.ahmedanwarm.com/support/#media-credits).

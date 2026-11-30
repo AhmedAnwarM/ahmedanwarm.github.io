@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none"
      height="550"
-     width="550">
+     width="550" viewBox="0 0 550 550">
     <g clip-path="url(#clip0)">
         <image y="0" x="0" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeQAAAIECAYAAADIAl3mAAAABGdBTUEAALGPC/xhBQAAACBjSFJN
 AAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAABmJLR0QA/wD/AP+gvaeTAAAA
@@ -2297,8 +2297,8 @@ WtEQAAAAAElFTkSuQmCC"/>
             }
 
             .code-block {
-            -webkit-animation: read 1s infinite linear;
-            animation: read 1s infinite linear;
+            -webkit-animation: read 1s linear 3;
+            animation: read 1s linear 3;
             }
 
             .code-block rect {
@@ -2345,6 +2345,9 @@ WtEQAAAAAElFTkSuQmCC"/>
             -webkit-transform: translate(0, -283.5px);
             transform: translate(0, -283.5px);
             }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .code-block { animation: none; }
             }
         </style>
         <g class="code-block" id="code-block">

@@ -3,8 +3,8 @@ import '../styles/global.css';
 
 const site = new URL('/', Astro.site);
 const portrait = new URL('img/headshot.jpg', site);
-const title = 'Ahmed Anwar | Software Architect';
-const description = 'Ahmed Anwar is a software architect working on enterprise software and Sahra, a bilingual IPTV player for TVs and mobile devices.';
+const title = 'Ahmed Anwar | Software Engineer and Engineering Lead';
+const description = 'Ahmed Anwar is a senior staff software engineer and engineering lead at Sumerge. Explore his work on enterprise systems and Sahra, a bilingual IPTV player.';
 const profile = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -14,8 +14,8 @@ const profile = {
     name: 'Ahmed Anwar',
     url: site.href,
     image: portrait.href,
-    jobTitle: 'Software Architect',
-    sameAs: ['https://github.com/AhmedAnwarM', 'https://www.linkedin.com/in/AhmedAnwarM'],
+    jobTitle: 'Senior Staff Software Engineer and Engineering Lead',
+    sameAs: ['https://github.com/AhmedAnwarM', 'https://www.linkedin.com/in/ahmedanwarm/'],
   },
 };
 ---
@@ -25,7 +25,7 @@ const profile = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101318" />
+    <meta name="theme-color" content="#173247" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={site.href} />

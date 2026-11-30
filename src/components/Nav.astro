@@ -1,10 +1,32 @@
-<header class="site-header">
+<nav class="site-nav" aria-label="Main navigation">
   <div class="shell nav-layout">
-    <a class="wordmark" href="#about">Ahmed Anwar</a>
-    <nav aria-label="Main navigation">
-      <a href="#projects">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <a class="nav-link" href="#about" data-section="about">About</a>
+    <a class="nav-link" href="#experience" data-section="experience">Experience</a>
+    <a class="nav-home" href="#top" aria-label="Back to top">
+      <img src="/img/logo.svg" alt="" width="48" height="48" />
+    </a>
+    <a class="nav-link" href="#projects" data-section="projects">Projects</a>
+    <a class="nav-link" href="#contact" data-section="contact">Contact</a>
   </div>
-</header>
+</nav>
+
+<script>
+  if ('IntersectionObserver' in window) {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.nav-link[data-section]')];
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const link of links) {
+          if (link.dataset.section === entry.target.id) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      }
+    }, { rootMargin: '-25% 0px -55% 0px' });
+
+    for (const id of ['top', ...links.map((link) => link.dataset.section)]) {
+      if (!id) continue;
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    }
+  }
+</script>

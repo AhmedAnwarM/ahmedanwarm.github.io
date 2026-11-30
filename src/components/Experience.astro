@@ -1,8 +1,45 @@
-<section id="experience" class="shell section overview" aria-labelledby="experience-title">
-  <h2 id="experience-title">Experience</h2>
-  <div class="overview-copy">
-    <p>I have more than a decade of experience across the software lifecycle, from designing enterprise systems to working with teams on delivery.</p>
-    <p>Earlier in my career I worked as a Staff Software Engineer at <a href="https://www.sumerge.com/">Sumerge</a>.</p>
-    <a class="text-link" href="https://www.linkedin.com/in/AhmedAnwarM">See my work history on LinkedIn</a>
+---
+import Skills from './Skills.astro';
+
+const roles = [
+  {
+    title: 'Senior Staff Software Engineer and Engineering Lead',
+    period: 'Jan 2024–Present',
+    detail: 'Lead a small development team, contribute to design and implementation, review code, and coordinate with clients and integration partners.',
+  },
+  {
+    title: 'Staff Software Engineer and Engineering Lead',
+    period: 'Jan 2021–Dec 2023',
+    detail: 'Led teams of four to seven developers while contributing to day-to-day development, delivery, integration and mentoring.',
+  },
+  {
+    title: 'Software Engineer',
+    period: 'Mar 2018–Dec 2020',
+    detail: 'Built and maintained enterprise applications and helped develop and deliver Java training for new engineers.',
+  },
+  {
+    title: 'Associate Engineer',
+    period: 'Jun 2016–May 2018',
+    detail: 'Started in software support, automating operational work such as backups and monitoring, then moved into application development.',
+  },
+];
+---
+
+<section id="experience" class="section tinted" aria-labelledby="experience-title">
+  <span id="tab-work" class="section-anchor" aria-hidden="true"></span>
+  <div class="shell">
+    <div class="section-intro">
+      <h2 id="experience-title">Work experience</h2>
+      <p>My work at <a href="https://www.sumerge.com/">Sumerge</a> has grown from software support and development to leading engineering teams.</p>
+    </div>
+    <ol class="career">
+      {roles.map((role) => (
+        <li class="career-role">
+          <p class="date-range">{role.period}</p>
+          <div><h3>{role.title}</h3><p>{role.detail}</p></div>
+        </li>
+      ))}
+    </ol>
+    <Skills />
   </div>
 </section>
