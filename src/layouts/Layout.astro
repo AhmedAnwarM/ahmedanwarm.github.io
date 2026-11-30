@@ -1,10 +1,11 @@
 ---
 import '../styles/global.css';
+import { currentRole } from '../profile';
 
 const site = new URL('/', Astro.site);
 const portrait = new URL('img/headshot.jpg', site);
-const title = 'Ahmed Anwar | Software Engineer and Engineering Lead';
-const description = 'Ahmed Anwar is a senior staff software engineer and engineering lead at Sumerge. Explore his work on enterprise systems and Sahra, a bilingual IPTV player.';
+const title = `Ahmed Anwar | ${currentRole}`;
+const description = 'Ahmed Anwar is a senior staff software engineer and solution architect at Sumerge. Explore his work on enterprise systems and Sahra, a bilingual IPTV player.';
 const profile = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -14,7 +15,7 @@ const profile = {
     name: 'Ahmed Anwar',
     url: site.href,
     image: portrait.href,
-    jobTitle: 'Senior Staff Software Engineer and Engineering Lead',
+    jobTitle: currentRole,
     sameAs: ['https://github.com/AhmedAnwarM', 'https://www.linkedin.com/in/ahmedanwarm/'],
   },
 };

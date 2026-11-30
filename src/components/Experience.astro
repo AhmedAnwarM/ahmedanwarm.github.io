@@ -1,11 +1,12 @@
 ---
 import Skills from './Skills.astro';
+import { currentRole } from '../profile';
 
 const roles = [
   {
-    title: 'Senior Staff Software Engineer and Engineering Lead',
+    title: currentRole,
     period: '2024–Present',
-    detail: 'Lead a small development team, contribute to design and implementation, review code, and coordinate with clients and integration partners.',
+    detail: 'Responsible for high-level and low-level architecture and end-to-end solution design, from project kickoff through production rollout and project closure.',
   },
   {
     title: 'Staff Software Engineer and Engineering Lead',
@@ -30,7 +31,7 @@ const roles = [
   <div class="shell">
     <div class="section-intro">
       <h2 id="experience-title">Work experience</h2>
-      <p>My work at <a href="https://www.sumerge.com/">Sumerge</a> has grown from software support and development to leading engineering teams.</p>
+      <p>My work at <a href="https://www.sumerge.com/">Sumerge</a> has grown from software support and development to designing enterprise solutions.</p>
     </div>
     <ol class="career">
       {roles.map((role) => (

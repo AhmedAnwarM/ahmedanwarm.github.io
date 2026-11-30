@@ -21,6 +21,6 @@ Set `ahmedanwarm.com` as the Pages custom domain. In IONOS replace the old websi
 
 ## Content
 
-The layout follows commit `84cc6af`: a full-height portrait hero, centered typography, and a white navigation bar that becomes sticky on scroll. It runs on Astro and uses CSS for the sticky layout. The public career and project summary comes from Ahmed’s supplied CV and LinkedIn. Client projects are described by sector. The CV is kept out of the public repository. Sahra uses the English Apple TV demo screenshot from the [Sahra website](https://sahra.ahmedanwarm.com/). [Demo artwork credits](https://sahra.ahmedanwarm.com/support/#media-credits).
+The layout follows commit `84cc6af`: a full-height portrait hero, centered typography, and a white navigation bar that becomes sticky on scroll. It runs on Astro and uses CSS for the sticky layout. The public career and project summary comes from Ahmed’s supplied CV, LinkedIn and direct updates. The current role title is shared by the hero, experience section and page metadata. Client projects are described by sector. The CV is kept out of the public repository. Sahra uses the English Apple TV demo screenshot from the [Sahra website](https://sahra.ahmedanwarm.com/). [Demo artwork credits](https://sahra.ahmedanwarm.com/support/#media-credits).
 
 Dates use year ranges because the CV gives overlapping months for the 2018 transition. The navigation uses scroll position to identify the current section, including when Contact reaches the bottom before its heading reaches the reading line.
